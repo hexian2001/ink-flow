@@ -1,0 +1,11 @@
+/* ============================================================
+ * Lingxiao Forge · 全局样式入口
+ * 1) 设计 token 变量 (@import 必须先于 @tailwind)
+ * 2) Tailwind 基础层
+ * 3) 自定义工具类 (笔触/印章/材质)
+ * ============================================================ */
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

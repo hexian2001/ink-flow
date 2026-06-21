@@ -1,0 +1,328 @@
+/* ============================================================
+ * Lingxiao Forge · 水墨鎏金 · 设计 Token
+ * ------------------------------------------------------------
+ * 本文件是水墨鎏金设计系统的「单一事实源」CSS 变量定义。
+ * Tailwind 配置通过颜色名 (ink/gold/cinnabar/blade) 引用,
+ * 任何新颜色/字体/阴影/动画 token 需先在此处注册后再使用。
+ * ============================================================ */
+
+:root {
+  /* —— 墨色 —— */
+  --ink-950: #0b0e11;
+  --ink-900: #10141a;
+  --ink-800: #1a1d23;
+  --ink-700: #22262d;
+  --ink-600: #2d323b;
+  --ink-500: #3d434d;
+  --ink-400: #5a626e;
+  --ink-300: #8a93a1;
+
+  /* —— 纸白 —— */
+  --paper-50: #f5f2e8;
+  --paper-100: #e8e4d8;
+  --paper-200: #d8d2c2;
+  --paper-300: #b8b1a0;
+
+  /* —— 哑光金 —— */
+  --gold-50: #f4e7c3;
+  --gold-100: #e0cb94;
+  --gold-400: #d4af37;
+  --gold-500: #c9a86a;
+  --gold-600: #a8884a;
+  --gold-700: #7c6132;
+
+  /* —— 朱砂红 —— */
+  --cinnabar-400: #f26870;
+  --cinnabar-500: #e5484d;
+  --cinnabar-600: #b8303a;
+
+  /* —— 青锋 —— */
+  --blade-300: #9aedd8;
+  --blade-500: #5fe0c7;
+  --blade-600: #3cb49e;
+
+  /* —— 字体栈 —— */
+  --font-xiaowei: "ZCOOL XiaoWei", "Songti SC", "STSong", serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "Menlo", monospace;
+
+  /* —— 阴影 —— */
+  --shadow-gold-glow: 0 0 0 1px rgba(201, 168, 106, 0.35),
+    0 8px 30px -8px rgba(212, 175, 55, 0.35);
+  --shadow-ink-inset: inset 0 1px 0 rgba(245, 242, 232, 0.04),
+    0 1px 0 rgba(0, 0, 0, 0.6);
+  --shadow-cinnabar-glow: 0 0 0 1px rgba(229, 72, 77, 0.45),
+    0 8px 30px -8px rgba(229, 72, 77, 0.45);
+
+  /* —— 圆角: 中式不喜大圆角，限定刻度 —— */
+  --radius-edge: 2px; /* 直角, 用于章/印 */
+  --radius-stone: 4px; /* 砚/石, 用于按钮/输入 */
+  --radius-page: 6px; /* 卡片 */
+  --radius-window: 10px; /* 弹窗 */
+
+  /* —— 纹理材质 —— */
+  --bg-paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.95  0 0 0 0 0.91  0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  --ink-radial: radial-gradient(ellipse at 20% 0%, rgba(201, 168, 106, 0.08) 0%, rgba(11, 14, 17, 0) 55%), radial-gradient(ellipse at 90% 100%, rgba(95, 224, 199, 0.05) 0%, rgba(11, 14, 17, 0) 60%);
+
+  /* —— 间距节奏 (8 倍数) —— */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+/* ============================================================
+ * 全局基线
+ * ============================================================ */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--paper-50);
+  background: var(--ink-950);
+  background-image: var(
+      --ink-radial,
+      radial-gradient(
+        ellipse at 20% 0%,
+        rgba(201, 168, 106, 0.08) 0%,
+        rgba(11, 14, 17, 0) 55%
+      )
+    ),
+    radial-gradient(
+      ellipse at 90% 100%,
+      rgba(95, 224, 199, 0.05) 0%,
+      rgba(11, 14, 17, 0) 60%
+    );
+  background-attachment: fixed;
+  font-feature-settings: "palt" 1;
+  letter-spacing: 0.01em;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(201, 168, 106, 0.32);
+  color: var(--paper-50);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 106, 0.18);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 106, 0.32);
+}
+
+/* ============================================================
+ * 笔触分隔 — 横向水墨晕染
+ * 用法: <div class="ink-divider" />
+ * ============================================================ */
+.ink-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 168, 106, 0.45) 18%,
+    rgba(245, 242, 232, 0.08) 50%,
+    rgba(201, 168, 106, 0.45) 82%,
+    transparent 100%
+  );
+  margin: var(--space-6) 0;
+  overflow: hidden;
+}
+.ink-divider::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  top: -1px;
+  height: 3px;
+  width: 22%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 168, 106, 0.55) 0%,
+    transparent 70%
+  );
+  filter: blur(1px);
+}
+.ink-divider::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: -1px;
+  height: 3px;
+  width: 16%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 168, 106, 0.4) 0%,
+    transparent 70%
+  );
+  filter: blur(1.2px);
+}
+
+/* 竖向笔触分隔 (用于章节号 / 印章) */
+.ink-divider-v {
+  position: relative;
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(201, 168, 106, 0.35) 25%,
+    rgba(201, 168, 106, 0.55) 50%,
+    rgba(201, 168, 106, 0.35) 75%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+ * 章节号 / 印章序号
+ * 用法: <span class="chapter-no">壹</span> <span class="chapter-no">01</span>
+ * ============================================================ */
+.chapter-no {
+  font-family: var(--font-xiaowei);
+  color: var(--gold-500);
+  letter-spacing: 0.18em;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-block;
+  writing-mode: vertical-rl; /* 竖排 */
+  text-orientation: upright;
+}
+
+/* ============================================================
+ * 印章容器 — 朱砂方印
+ * 用法: <div class="seal">凌霄</div>
+ * ============================================================ */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-xiaowei);
+  background: var(--cinnabar-500);
+  color: var(--paper-50);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-edge);
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 0 2px var(--ink-950), 0 0 0 3px var(--cinnabar-500),
+    0 8px 24px -6px rgba(229, 72, 77, 0.55);
+  position: relative;
+  user-select: none;
+}
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* ============================================================
+ * 纸面 / 墨面材质
+ * ============================================================ */
+.paper-surface {
+  background-color: var(--ink-800);
+  background-image: var(--bg-paper-grain, none);
+  background-blend-mode: overlay;
+  border: 1px solid rgba(245, 242, 232, 0.06);
+}
+
+.ink-surface {
+  background: linear-gradient(180deg, var(--ink-900) 0%, var(--ink-950) 100%);
+  border: 1px solid rgba(245, 242, 232, 0.05);
+}
+
+/* ============================================================
+ * 金边描边
+ * ============================================================ */
+.gold-edge {
+  position: relative;
+  border: 1px solid rgba(201, 168, 106, 0.35);
+}
+.gold-edge::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 168, 106, 0.12);
+  pointer-events: none;
+}
+
+/* ============================================================
+ * 数据 / 代码字体
+ * ============================================================ */
+.data-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+ * 文本分级
+ * ============================================================ */
+.title-xiaowei {
+  font-family: var(--font-xiaowei);
+  letter-spacing: 0.06em;
+  color: var(--paper-50);
+}
+
+.text-muted {
+  color: var(--paper-200);
+}
+.text-faint {
+  color: var(--paper-300);
+}
+.text-gold {
+  color: var(--gold-500);
+}
+.text-cinnabar {
+  color: var(--cinnabar-500);
+}
+.text-blade {
+  color: var(--blade-500);
+}
+
+/* ============================================================
+ * 焦点环 — 金线
+ * ============================================================ */
+:where(button, [role="button"], a, input, textarea, select):focus-visible {
+  outline: 1px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+ * 减少动效偏好
+ * ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

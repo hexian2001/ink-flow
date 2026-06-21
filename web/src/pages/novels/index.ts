@@ -1,0 +1,1 @@
+export { NovelListPage } from "./NovelListPage";
